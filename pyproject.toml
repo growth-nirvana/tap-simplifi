@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tap-simplifi"
+version = "0.1.0"
+description = "Singer tap for the Simpli.fi API (organizations, campaigns, ads, campaign stats and Report Center reports), built with the Meltano Singer SDK."
+readme = "README.md"
+authors = [{ name = "Jesse Ocon", email = "jesse.ocon@growthnirvana.com" }]
+keywords = ["ELT", "Simpli.fi"]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "singer-sdk~=0.54.9",
+    "requests~=2.34.0",
+    "typing-extensions>=4.5.0; python_version < '3.13'",
+]
+
+[project.scripts]
+tap-simplifi = "tap_simplifi.tap:TapSimplifi.cli"
+
+[dependency-groups]
+dev = [{ include-group = "test" }]
+test = ["pytest>=8", "responses>=0.25"]
+
+[tool.pytest.ini_options]
+addopts = ["-ra"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
